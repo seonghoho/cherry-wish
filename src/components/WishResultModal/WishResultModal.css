@@ -40,9 +40,7 @@
 
 .wish-result-modal__title,
 .wish-result-modal__headline,
-.wish-result-modal__suggestion,
-.wish-result-modal__product,
-.wish-result-modal__disclosure {
+.wish-result-modal__suggestion {
   margin: 0;
 }
 
@@ -68,42 +66,10 @@
   color: rgba(76, 64, 56, 0.82);
 }
 
-.wish-result-modal__product {
-  margin-top: 18px;
-  font-size: 0.85rem;
-  letter-spacing: 0.04em;
-  color: rgba(76, 64, 56, 0.56);
-}
-
-.wish-result-modal__cta {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  min-height: 52px;
-  margin-top: 10px;
-  padding: 0 18px;
-  border-radius: 999px;
-  background: linear-gradient(180deg, rgba(213, 176, 181, 0.96), rgba(204, 163, 169, 0.9));
-  color: #fffaf7;
-  text-decoration: none;
-  text-align: center;
-  font-weight: 600;
-  box-shadow: 0 14px 30px rgba(175, 141, 138, 0.16);
-  transition:
-    transform 160ms ease,
-    box-shadow 160ms ease,
-    background 160ms ease;
-}
-
-.wish-result-modal__cta:active {
-  transform: translateY(1px) scale(0.995);
-}
-
 .wish-result-modal__actions {
   display: flex;
   gap: 10px;
-  margin-top: 14px;
+  margin-top: 22px;
 }
 
 .wish-result-modal__button {
@@ -133,13 +99,6 @@
 .wish-result-modal__button:disabled {
   opacity: 0.54;
   cursor: default;
-}
-
-.wish-result-modal__disclosure {
-  margin-top: 12px;
-  font-size: 0.78rem;
-  line-height: 1.55;
-  color: rgba(76, 64, 56, 0.58);
 }
 
 @media (max-width: 767px) {

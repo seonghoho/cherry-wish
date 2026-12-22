@@ -1,9 +1,6 @@
 import { gsap } from 'gsap';
 import { useLayoutEffect, useRef } from 'react';
-import {
-  DEFAULT_AFFILIATE_DISCLOSURE,
-  type WishEntry,
-} from '../../constants/wishMessages';
+import type { WishEntry } from '../../constants/wishMessages';
 import './WishResultModal.css';
 
 type WishResultModalProps = {
@@ -27,7 +24,6 @@ export function WishResultModal({
 }: WishResultModalProps) {
   const overlayRef = useRef<HTMLDivElement | null>(null);
   const cardRef = useRef<HTMLDivElement | null>(null);
-  const affiliateDisclosure = entry.affiliateDisclosure ?? DEFAULT_AFFILIATE_DISCLOSURE;
 
   useLayoutEffect(() => {
     if (!isOpen || !overlayRef.current || !cardRef.current) {
@@ -36,7 +32,7 @@ export function WishResultModal({
 
     const context = gsap.context(() => {
       const textNodes = cardRef.current?.querySelectorAll(
-        '.wish-result-modal__title, .wish-result-modal__headline, .wish-result-modal__suggestion, .wish-result-modal__product, .wish-result-modal__cta, .wish-result-modal__actions, .wish-result-modal__disclosure',
+        '.wish-result-modal__title, .wish-result-modal__headline, .wish-result-modal__suggestion, .wish-result-modal__actions',
       );
 
       gsap.fromTo(
@@ -111,16 +107,6 @@ export function WishResultModal({
         </h2>
         <p className="wish-result-modal__headline">{entry.headline}</p>
         <p className="wish-result-modal__suggestion">{entry.suggestion}</p>
-        <p className="wish-result-modal__product">추천 아이템 · {entry.productLabel}</p>
-        <a
-          className="wish-result-modal__cta"
-          href={entry.productUrl}
-          target="_blank"
-          rel="noreferrer noopener"
-          aria-label={`${entry.productLabel} 링크를 새 탭에서 열기`}
-        >
-          {entry.ctaLabel}
-        </a>
         <div className="wish-result-modal__actions">
           <button type="button" className="wish-result-modal__button" onClick={onReplay}>
             다시 흔들기
@@ -134,7 +120,6 @@ export function WishResultModal({
             {shareLabel}
           </button>
         </div>
-        <p className="wish-result-modal__disclosure">{affiliateDisclosure}</p>
       </div>
     </div>
   );

@@ -51,6 +51,33 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+/* index.html에 있는 정적 소개. 나무 무대 아래에 이어진다. */
+.page-intro {
+  width: min(100% - 36px, 640px);
+  margin: 0 auto;
+  padding: 32px 0 max(48px, env(safe-area-inset-bottom));
+  color: var(--text-secondary);
+  font-size: 0.98rem;
+  line-height: 1.7;
+  word-break: keep-all;
+}
+
+.page-intro h2 {
+  margin: 0 0 12px;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.page-intro ol {
+  margin: 0 0 12px;
+  padding-left: 1.3em;
+}
+
+.page-intro p {
+  margin: 0;
+}
+
 button,
 input,
 textarea,
